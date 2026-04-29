@@ -1,0 +1,638 @@
+@use "SCSS/mixins";
+
+@import url("https://fonts.googleapis.com/css2?family=Aclonica&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+  position: relative;
+}
+
+.mobile-header {
+  padding: 1.9rem 1.6rem;
+  display: none;
+  justify-content: space-between;
+  position: absolute;
+  width: 100%;
+  top: 0;
+  transition: 0.3s background-color ease;
+  z-index: 10000;
+  i {
+    font-size: 2rem;
+  }
+  & .logo {
+    font-family: Aclonica, sans-serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    color: #EC7160;
+  }
+  &__searchBar {
+    opacity: 0;
+    pointer-events: none;
+    width: 100%;
+    height: 6.8rem;
+    position: absolute;
+    left: 0;
+    top: 5.6rem;
+    background-color: #F6F6F6;
+    padding: 1.4rem 1.6rem 2rem;
+    z-index: 9999;
+    transition: 0.3s opacity ease;
+    &--container {
+      position: absolute;
+      width: 100%;
+      height: 3.4rem;
+      
+      .searchIcon {
+        position: absolute;
+        width: 1.8rem;
+        height: 1.8rem;
+        left: 0.8rem;
+        top: 0.8rem;
+        color: #898989;
+        &.fa-solid {
+          font-size: 1.8rem;
+        }
+      }
+      .searchBar {
+        width: calc(100% - 3.2rem);
+        height: 100%;
+        border: none;
+        outline: none;
+        border-radius: 0.7rem;
+        padding: 0.7rem 0.7rem 0.7rem 3.5rem;
+        font-weight: 400;
+        font-size: 1.3rem;
+      }
+    }
+  }
+  &.searching {
+    background-color: #f6f6f6;
+    & .mobile-header__searchBar {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
+
+.mobile-menu {
+  width: 20.5rem;
+  height: 100%;
+  min-height: 100vh;
+  max-height: 100vh;
+  background-color: #f6f6f6;
+  padding: 1.9rem 1.536rem;
+  border-right: 0.1rem solid #e7e7e9;
+  z-index: 10000;
+  position: absolute;
+  transition: 0.3s transform ease;
+  display: none;
+  &.closed{
+    transform: translateX(-100%);
+  }
+  &__closeIcon {
+    font-size: 1.6rem;
+  }
+  &__options {
+    margin-top: 4.2rem;
+    height: 5.3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    &--option {
+      line-height: 2rem;
+      font-weight: 400;
+      font-size: 1.6rem;
+      border-left: 0.3rem solid transparent;
+      padding-left: 0.9rem;
+      color: #898989;
+      transition:
+        0.3s color,
+        0.3s border-color;
+      cursor: pointer;
+      &.selected {
+        color: #303030;
+        border-color: #ec7160;
+      }
+    }
+  }
+}
+
+.note {
+  padding: 1.1rem 1.6rem 0.6rem;
+  border-radius: 0.8rem;
+  flex-shrink: 0;
+  background-color: #ffffff;
+  transition: 0.3s background-color ease;
+
+  &__heading {
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 2.7rem;
+  }
+  &__content {
+    margin: 0.3rem 0 1.6rem 0.1rem;
+    font-size: 1.3rem;
+    font-weight: 400;
+    line-height: 2rem;
+    color: #898989;
+  }
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    width: 23.3rem;
+    font-size: 1.3rem;
+    font-weight: 400;
+    line-height: 2rem;
+    margin-left: 0.1rem;
+    &--date {
+      color: #898989;
+    }
+    &--delete {
+      color: #d82700;
+      cursor: pointer;
+      transition: 0.3s color ease;
+
+      &:hover {
+        color: #ae2000;
+      }
+    }
+  }
+  &.selected {
+    background-color: #f6f6f6;
+  }
+  &:hover {
+    background-color: #f6f6f6;
+  }
+}
+
+.leftSideBar {
+  width: 25.8rem;
+  height: 100%;
+  min-height: 100vh;
+  background-color: #f6f6f6;
+  padding: 4.1rem 2.4rem;
+  border-right: 0.1rem solid #e7e7e9;
+  &__heading {
+    width: 13.4rem;
+    height: 1.7rem;
+    font-family: Aclonica;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #ec7160;
+  }
+  &__search {
+    width: 100%;
+    height: 3.4rem;
+    position: relative;
+    margin: 5.7rem 0 3.5rem;
+    &--searchIcon {
+      position: absolute;
+      width: 1.8rem;
+      height: 1.8rem;
+      left: 0.8rem;
+      top: 0.8rem;
+      color: #898989;
+      &.fa-solid {
+        font-size: 1.8rem;
+      }
+    }
+    &--searchBar {
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+      border-radius: 0.7rem;
+      padding: 0.7rem 0.7rem 0.7rem 3.5rem;
+      font-weight: 400;
+      font-size: 1.3rem;
+    }
+  }
+  &__menu {
+    margin-left: 0.8rem;
+    height: 5.3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    & .option {
+      line-height: 2rem;
+      font-weight: 400;
+      font-size: 1.6rem;
+      border-left: 0.3rem solid transparent;
+      padding-left: 0.9rem;
+      color: #898989;
+      transition:
+        0.3s color,
+        0.3s border-color;
+      cursor: pointer;
+      &.selected {
+        color: #303030;
+        border-color: #ec7160;
+      }
+    }
+  }
+}
+
+.notes-big-container{
+  opacity: 1;
+  pointer-events: auto;
+  transition: 0.3s opacity ease;
+  width: 100%;
+  position: relative;
+  &.hide{
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.notes {
+  display: flex;
+  &__notesList {
+    width: 32.2rem;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    border-right: 0.1rem solid #e7e7e9;
+    position: relative;
+    transition: 0.5s width ease;
+    padding: 4.8rem 0 2rem;
+
+    &__pinnedNotes {
+      flex: 0 1 auto;
+      max-height: 35vh;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+
+      &--heading {
+        font-size: 1.3rem;
+        font-weight: 400;
+        line-height: 2rem;
+        color: #ec7160;
+        margin-left: 2.8rem;
+        margin-bottom: 0.5rem;
+        flex-shrink: 0;
+      }
+
+      .notes-container {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 1.3rem 1.2rem;
+        flex: 1;
+        min-height: 0;
+
+        @include mixins.customedScrollbar;
+      }
+    }
+
+    &__otherNotes {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+
+      &--heading {
+        width: 100%;
+        line-height: 2rem;
+        font-weight: 400;
+        font-size: 13px;
+        padding: 1rem 2.7rem 0.6rem;
+        border-top: 0.1rem solid #e7e7e9;
+        border-bottom: 0.1rem solid #e7e7e9;
+        color: #ec7160;
+        flex-shrink: 0;
+      }
+
+      .notes-container {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 1.3rem 1.2rem;
+        flex: 1;
+        min-height: 0;
+
+        @include mixins.customedScrollbar;
+      }
+    }
+
+    & .collapse {
+      position: absolute;
+      width: 2.8rem;
+      height: 2.8rem;
+      background-color: #ffffff;
+      color: #898989;
+      border: 0.1rem solid #898989;
+      border-radius: 1.4rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      top: 12.9rem;
+      right: -1.4rem;
+      cursor: pointer;
+      transition: 0.5s transform ease;
+    }
+
+    &.collapsed {
+      width: 0;
+      & .collapse {
+        transform: rotate(180deg);
+      }
+      & ~ .notes__noteContent {
+        margin: 11.4rem auto 0 auto;
+      }
+    }
+  }
+
+  &__noteContent {
+    margin: 11.4rem 0 0 9.9rem;
+    width: 60rem;
+    height: fit-content;
+    opacity: 1;
+    pointer-events: auto;
+    transition: 0.3s opacity ease;
+    &--heading {
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 3.1rem;
+      color: #303030;
+    }
+    &--dateAndAuthor {
+      margin: 1.2rem 0 3.9rem;
+      font-weight: 400;
+      font-size: 1.3rem;
+      line-height: 2rem;
+      color: #898989;
+    }
+    &--content {
+      font-weight: 400;
+      font-size: 1.6rem;
+      line-height: 2.7rem;
+      color: #303030;
+      max-height: 60rem;
+      overflow-y: auto;
+      padding-right: 1rem;
+
+      @include mixins.customedScrollbar;
+
+      & p {
+        margin-bottom: 0.4rem;
+      }
+      & span {
+        color: #ec7160;
+      }
+      & mark {
+        background-color: #ec716080;
+      }
+    }
+    &.hide{
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+}
+
+.addNoteBtn {
+  position: absolute;
+  width: 6.5rem;
+  height: 6.5rem;
+  background-color: #ec7160;
+  border-radius: 3.25rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0px 9px 25px 0px #ec7160aa;
+  right: 0;
+  transform: translateX(calc(calc(100% + 2.6rem) * -1));
+  bottom: 6.8rem;
+  cursor: pointer;
+  transition:
+    0.3s transform,
+    0.3s box-shadow;
+  & i {
+    font-size: 5.5rem;
+    font-weight: 400;
+    color: #ffffff;
+  }
+  &:hover {
+    transform: translate(calc(calc(100% + 2.6rem) * -1), -0.25rem);
+    box-shadow: 0px 9px 25px 0px #ec7160;
+  }
+}
+
+.page-content-container{
+  position: relative;
+  flex: 1;
+}
+
+.add-notes-big-container {
+  opacity: 1;
+  pointer-events: auto;
+  transition: 0.3s opacity ease;
+  position: absolute;
+  top: 0;
+  &.hide{
+    opacity: 0;
+    pointer-events: none;
+  }
+  & .addNoteForm{
+    margin: 11.4rem 0 0 20.3rem;
+
+    &--heading{
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 3.1rem;
+      color: #303030;
+      margin-bottom: 3.6rem;
+    }
+    &--form{
+      display: flex;
+      flex-direction: column;
+      gap: 3.9rem;
+      & .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        & label {
+          font-weight: 400;
+          font-size: 1.3rem;
+          line-height: 2rem;
+          color: #898989;
+          transition: 0.5s text-shadow ease,
+                      0.5s color ease;
+        }
+        & input,
+        & textarea {
+          width: 50rem;
+          border: none;
+          outline: none;
+          border-radius: 0.7rem;
+          padding: 0.7rem 1.2rem;
+          font-weight: 400;
+          font-size: 1.3rem;
+          background-color: #f6f6f6;
+          transition: 0.5s box-shadow ease;
+        }
+
+        & input {
+          height: 4.5rem;
+        }
+
+        & textarea {
+          resize: none;
+          height: 15rem;
+
+          @include mixins.customedScrollbar;
+        }
+        &.error {
+          & input,
+          & textarea {
+            box-shadow: 0 0 1rem #EC7160,
+                        0 0 0.5rem #EC7160 inset;
+          }
+          & label {
+            text-shadow: 0 0 1rem #EC7160;
+            color: #d8270080;
+          }
+        }
+      }
+      & .btns {
+        margin-top: 0.9rem;
+        display: flex;
+        gap: 2.7rem;
+        & button {
+          padding: 1rem 0;
+          border: none;
+          outline: none;
+          text-align: center;
+          background-color: #ec7160;
+          color: #ffffff;
+          font-size: 1.3rem;
+          line-height: 2rem;
+          font-weight: 400;
+          border-radius: 0.5rem;
+          cursor: pointer;
+          transition: 0.3s background-color ease;
+
+          &:hover {
+            background-color: #ec7160bb;
+          }
+          &#addNoteBtn{
+            width: 10.4rem;
+          }
+          &#addPinnedNoteBtn{
+            width: 13.8rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+@media (max-width: 1024px) {
+  html {
+    font-size: 45%;
+  }
+}
+
+@media (max-width: 500px) {
+  html {
+    font-size: 62.5%;
+  }
+  html, body {
+    overflow-x: hidden;
+  }
+  .container { 
+    flex-direction: column;
+  }
+  .mobile-header{
+    display: flex;
+  }
+  .mobile-menu{
+    display: block;
+  }
+  .leftSideBar {
+    display: none;
+  }
+  .note{
+    &__footer {
+      width: calc(100% - 3.2rem);
+    }
+  }
+  .notes {
+    &__notesList {
+      width: 100vw;
+      height: 100vh;
+      padding: 9.6rem 0 1rem;
+      & .collapse {
+        display: none;
+      }
+    }
+    &__noteContent {
+      opacity: 0;
+      pointer-events: none;
+      display: flex;
+      transition: 0.3s opacity ease;
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
+      position: absolute;
+      left: 0;
+      top: 0;
+      background-color: white;
+      margin: 0;
+      padding: 9.6rem 1.6rem 1.6rem;
+      &.show {
+        opacity: 1;
+        pointer-events: auto;
+        & .notes__noteContent--content {
+          flex: 1;
+        }
+      }
+    }
+  }
+  .addNoteBtn {
+    display: none;
+  }
+  .add-notes-big-container {
+    width: calc(100% - 3.2rem);
+    margin: 9.7rem 1.6rem;
+    & .addNoteForm{
+      margin: 0;
+      width: 100%;
+      &--form{
+        & .field {
+          & input,
+          & textarea {
+            width: 100%;
+          }
+        }
+        & .btns {
+          gap: 0;
+          justify-content: space-between;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Almdrasa Notes</title>
+    <link rel="stylesheet" href="./style/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="https://upload.wikimedia.org/wikipedia/commons/a/a3/Samsung_Notes_icon.png"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="mobile-header">
+        <i class="fa-solid fa-bars mobile-header__burgerMenu"></i>
+        <div class="logo">Almdrasa-Notes</div>
+        <i class="fa-solid fa-magnifying-glass mobile-search"></i>
+        <div class="mobile-header__searchBar">
+          <div class="mobile-header__searchBar--container">
+            <i class="fa-solid fa-magnifying-glass searchIcon"></i>
+            <input
+              type="text"
+              placeholder="Search"
+              class="searchBar"
+            />
+          </div>
+          </div>
+      </div>
+      <div class="mobile-menu closed">
+        <i class="fa-solid fa-xmark mobile-menu__closeIcon"></i>
+        <div class="mobile-menu__options">
+          <div class="mobile-menu__options--option selected" id="mobile__notes">Notes</div>
+          <div class="mobile-menu__options--option" id="mobile__add-notes">Add Notes</div>
+        </div>
+      </div>
+      <div class="leftSideBar">
+        <span class="leftSideBar__heading">Almdrasa-Notes</span>
+        <div class="leftSideBar__search">
+          <i
+            class="fa-solid fa-magnifying-glass leftSideBar__search--searchIcon"
+          ></i>
+          <input
+            type="text"
+            placeholder="Search"
+            class="leftSideBar__search--searchBar"
+          />
+        </div>
+        <div class="leftSideBar__menu">
+          <div class="option selected" id="notes">Notes</div>
+          <div class="option" id="add-notes">Add Notes</div>
+        </div>
+      </div>
+      <div class="page-content-container">
+        <div class="notes-big-container">
+          <div class="notes">
+            <div class="notes__notesList">
+              <div class="notes__notesList__pinnedNotes">
+                <h2 class="notes__notesList__pinnedNotes--heading">PINNED</h2>
+                <div class="notes-container" id="pinnedNotesContainer">
+                </div>
+              </div>
+              <div class="notes__notesList__otherNotes">
+                <div class="notes__notesList__otherNotes--heading">Notes</div>
+                <div class="notes-container" id="otherNotesContainer">
+                </div>
+              </div>
+              <div class="collapse"><i class="fa-solid fa-angle-left"></i></div>
+            </div>
+            <div class="notes__noteContent hide">
+              <h1 class="notes__noteContent--heading">
+                Business Partners Work at Modern Office
+              </h1>
+              <div class="notes__noteContent--dateAndAuthor">
+                <span id="noteDate">Feb 8, 2021</span> / by
+                <span id="Author">Yousef</span>
+              </div>
+              <div class="notes__noteContent--content">
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                  at arcu dui. Lorem ipsum dolor sit amet, consectetur adipisce
+                  placerat mauris nisl. Proin vitae urna eu
+                  <span>sem pellentesque</span> laoreet.
+                </p>
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                  at arcu dui. Lorem ipsum dolor sit amet, consectetur adipisce
+                  placerat mauris nisl. Proin vitae urna eu
+                  <span>sem pellentesque</span> laoreet.
+                </p>
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                  at arcu dui. Lorem ipsum dolor sit amet, consectetur adipisce
+                  placerat mauris nisl. Proin vitae urna eu
+                  <span>sem pellentesque</span> laoreet.
+                </p>
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                  at arcu dui. Lorem ipsum dolor sit amet, consectetur adipisce
+                  placerat mauris nisl. Proin vitae urna eu
+                  <span>sem pellentesque</span> laoreet.
+                </p>
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                  at arcu dui. Lorem ipsum dolor sit amet, consectetur adipisce
+                  placerat mauris nisl. Proin vitae urna eu
+                  <span>sem pellentesque</span> laoreet.
+                </p>
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                  at arcu dui. Lorem ipsum dolor sit amet, consectetur adipisce
+                  placerat mauris nisl. Proin vitae urna eu
+                  <span>sem pellentesque</span> laoreet.
+                </p>
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                  at arcu dui. Lorem ipsum dolor sit amet, consectetur adipisce
+                  placerat mauris nisl. Proin vitae urna eu
+                  <span>sem pellentesque</span> laoreet.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="addNoteBtn"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="add-notes-big-container hide">
+          <div class="addNoteForm">
+            <h1 class="addNoteForm--heading">Add Note</h1>
+            <form class="addNoteForm--form">
+              <div class="field ">
+                <label for="noteHeading">Title*</label>
+                <input type="text" id="noteHeading" />
+              </div>
+              <div class="field ">
+                <label for="noteAuthor">Author*</label>
+                <input type="text" id="noteAuthor" />
+              </div>
+              <div class="field ">
+                <label for="noteContent">Your Note*</label>
+                <textarea id="noteContent"></textarea>
+              </div>
+              <div class="btns">
+                <button id="addNoteBtn" class="submit_button" data-note-type="normal">Add Note</button>
+                <button id="addPinnedNoteBtn" class="submit_button" data-note-type="pinned">Add Pinned Note</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="./script.js" type="module"></script>
+  </body>
+</html>
